@@ -1,11 +1,4 @@
-const {
-  default: makeWASocket,
-  useMultiFileAuthState,
-  DisconnectReason,
-  fetchLatestBaileysVersion,
-  downloadMediaMessage,
-  Browsers,
-} = require('@whiskeysockets/baileys');
+let makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion, downloadMediaMessage, Browsers;
 const pino = require('pino');
 const qrcodeTerminal = require('qrcode-terminal');
 const QRCode = require('qrcode');
@@ -119,6 +112,16 @@ function scheduleReconnect(delay) {
 }
 
 async function connectToWhatsApp() {
+  if (!makeWASocket) {
+    ({
+      default: makeWASocket,
+      useMultiFileAuthState,
+      DisconnectReason,
+      fetchLatestBaileysVersion,
+      downloadMediaMessage,
+      Browsers,
+    } = await import("baileys"));
+  }
   // Hanya boleh ada satu socket. Dua socket berbagi creds yang sama -> ratchet
   // Signal bercabang dan HP penerima menampilkan "Menunggu pesan ini".
   if (sock) {
