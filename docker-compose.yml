@@ -100,25 +100,6 @@ services:
     networks:
       - finance_net
 
-  email-watcher:
-    build:
-      context: ./services/email-watcher
-      dockerfile: Dockerfile
-    container_name: catatduit_email_watcher
-    restart: unless-stopped
-    mem_limit: 120m
-    depends_on:
-      - finance-api
-    environment:
-      - FINANCE_API_URL=${FINANCE_API_URL:-http://finance-api:3000}
-      - IMAP_HOST=${IMAP_HOST}
-      - IMAP_PORT=${IMAP_PORT:-993}
-      - IMAP_USER=${IMAP_USER}
-      - IMAP_PASSWORD=${IMAP_PASSWORD}
-      - IMAP_CHECK_INTERVAL_SECONDS=${IMAP_CHECK_INTERVAL_SECONDS:-30}
-    networks:
-      - finance_net
-
 volumes:
   postgres_data:
   whatsapp_session:
