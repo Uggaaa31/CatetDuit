@@ -100,7 +100,6 @@ services:
     networks:
       - finance_net
 
-<<<<<<< HEAD
   email-watcher:
     build:
       context: ./services/email-watcher
@@ -120,8 +119,6 @@ services:
     networks:
       - finance_net
 
-=======
->>>>>>> 0c0f788 (feat!: hapus sinkronisasi email, transaksi hanya dari chat & OCR)
 volumes:
   postgres_data:
   whatsapp_session:
