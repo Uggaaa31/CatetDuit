@@ -184,20 +184,20 @@ async function executeSalary21(userNumber, isManual = false) {
   });
 
   const message =
-    `🎉 *GAJI UTAMA TELAH MASUK!*\n` +
-    `• 💰 *Nominal:* ${formatRupiah(4100000)}\n` +
-    `• 🗓️ *Periode:* ${cycle.label}\n\n` +
+    `★ *GAJI UTAMA TELAH MASUK!*\n` +
+    `• ▣ *Nominal:* ${formatRupiah(4100000)}\n` +
+    `• ⏰ *Periode:* ${cycle.label}\n\n` +
     `Pemasukan Rp 4.100.000 otomatis tercatat ke pembukuan.\n\n` +
-    `📋 *Checklist Alokasi Hari Ini:*\n` +
-    `1. 📈 Tabungan: Rp 300.000 (SeaBank)\n` +
-    `2. 🛡️ Dana Darurat: Rp 500.000 (SeaBank)\n` +
-    `3. 👨‍👩‍👦 Kirim Keluarga: Rp 400.000 (Jago ➔ Ortu)\n` +
-    `4. 💡 Listrik, Air & Wifi: Rp 400.000 (Jago ➔ Tagihan)\n` +
-    `5. 🛒 Belanja Bulanan: Rp 400.000 (Jago)\n` +
-    `6. 📶 Kuota & Internet: Rp 100.000 (Jago)\n` +
+    `▤ *Checklist Alokasi Hari Ini:*\n` +
+    `1. ▲ Tabungan: Rp 300.000 (SeaBank)\n` +
+    `2. ◘ Dana Darurat: Rp 500.000 (SeaBank)\n` +
+    `3. ◇ Kirim Keluarga: Rp 400.000 (Jago ➔ Ortu)\n` +
+    `4. ▸ Listrik, Air & Wifi: Rp 400.000 (Jago ➔ Tagihan)\n` +
+    `5. ▤ Belanja Bulanan: Rp 400.000 (Jago)\n` +
+    `6. ⌗ Kuota & Internet: Rp 100.000 (Jago)\n` +
     `7. ☕ Nongkrong & Hiburan: Rp 400.000 (Jago)\n` +
-    `8. 🍚 Uang Makan: Rp 1.200.000 (~Rp 50rb/hari)\n` +
-    `9. 🚬 Rokok & Vape: Rp 400.000 (Jago)\n\n` +
+    `8. ☰ Uang Makan: Rp 1.200.000 (~Rp 50rb/hari)\n` +
+    `9. ◆ Rokok & Vape: Rp 400.000 (Jago)\n\n` +
     `_Ketik *budget* untuk pantau sisa kuota._`;
 
   try {
@@ -216,22 +216,22 @@ async function executeAllocationReminder22(userNumber, isManual = false) {
   const cycle = getPayCycleRange();
 
   const message =
-    `📋 *PENGINGAT ALOKASI GAJI (TANGGAL 22)*\n` +
-    `🗓️ *Siklus:* ${cycle.label}\n\n` +
+    `▤ *PENGINGAT ALOKASI GAJI (TANGGAL 22)*\n` +
+    `⏰ *Siklus:* ${cycle.label}\n\n` +
     `Gaji Rp 4.100.000 kemarin (Tgl 21) sudah masuk di rekening *BSI*.\n` +
     `Hari ini saatnya memindahkan saldo ke *SeaBank* & *Bank Jago*:\n\n` +
     `═══════════════════════\n` +
     `*1. DARI BSI KE SEABANK (Total Rp 800.000)*\n` +
-    `• 📈 Tabungan & Investasi: Rp 300.000\n` +
-    `• 🛡️ Dana Darurat: Rp 500.000\n\n` +
+    `• ▲ Tabungan & Investasi: Rp 300.000\n` +
+    `• ◘ Dana Darurat: Rp 500.000\n\n` +
     `═══════════════════════\n` +
     `*2. DARI BSI KE BANK JAGO (Total Rp 3.300.000)*\n` +
-    `• 👨‍👩‍👦 Kirim Ortu: Rp 400.000\n` +
-    `• 💡 Listrik, Air & Wifi: Rp 400.000\n` +
-    `• 📶 Kuota & Internet: Rp 100.000\n` +
-    `• 🛒 Belanja Sembako: Rp 400.000\n` +
-    `• 🍚 Uang Makan: Rp 1.200.000 (~Rp 50rb/hari)\n` +
-    `• 🚬 Rokok & Vape: Rp 400.000\n` +
+    `• ◇ Kirim Ortu: Rp 400.000\n` +
+    `• ▸ Listrik, Air & Wifi: Rp 400.000\n` +
+    `• ⌗ Kuota & Internet: Rp 100.000\n` +
+    `• ▤ Belanja Sembako: Rp 400.000\n` +
+    `• ☰ Uang Makan: Rp 1.200.000 (~Rp 50rb/hari)\n` +
+    `• ◆ Rokok & Vape: Rp 400.000\n` +
     `• ☕ Nongkrong & Kopi: Rp 400.000\n\n` +
     `═══════════════════════\n` +
     `*Hasil Akhir:*\n` +
@@ -286,13 +286,13 @@ async function executeBooster1(userNumber, isManual = false) {
   const cycle = getPayCycleRange();
 
   const message =
-    `🎉 *DANA BOOSTER MASUK!*\n` +
-    `• 💰 *Nominal:* ${formatRupiah(500000)}\n` +
-    `• 🗓️ *Fase:* Pelumas Operasional Tgl 1 s/d 20\n\n` +
+    `★ *DANA BOOSTER MASUK!*\n` +
+    `• ▣ *Nominal:* ${formatRupiah(500000)}\n` +
+    `• ⏰ *Fase:* Pelumas Operasional Tgl 1 s/d 20\n\n` +
     `Pemasukan Rp 500.000 otomatis tercatat ke pembukuan.\n\n` +
-    `📋 *Rekomendasi Alokasi:*\n` +
+    `▤ *Rekomendasi Alokasi:*\n` +
     `• ⛽ Bensin & Transportasi: Rp 200.000\n` +
-    `• 🍚 Tambahan Uang Makan: Rp 300.000\n\n` +
+    `• ☰ Tambahan Uang Makan: Rp 300.000\n\n` +
     `⏳ Sisa ${cycle.daysRemaining} hari lagi menuju gajian ${cycle.nextPaydayFormatted}.\n` +
     `_Ketik *budget* untuk melihat sisa kuota._`;
 
@@ -341,13 +341,13 @@ async function executeNightlyReminder(userNumber, isManual = false) {
 
   if (todayExpenses.length === 0) {
     message =
-      `🌙 *Pengingat Malam (22:30)*\n\n` +
+      `☾ *Pengingat Malam (22:30)*\n\n` +
       `Hari ini belum ada catatan pengeluaran.\n` +
       `Ada jajan atau belanja yang belum tercatat?\n\n` +
-      `📊 *Status Kuota Makanan:*\n` +
+      `▮ *Status Kuota Makanan:*\n` +
       `• Sisa Kuota: ${formatRupiah(foodStatus.remaining)}\n` +
       `• Jatah Aman Besok: ${formatRupiah(foodStatus.dailyAllowance)}/hari (sisa ${cycle.daysRemaining} hari)\n\n` +
-      `_Selamat beristirahat! 💤_`;
+      `_Selamat beristirahat! ☾_`;
   } else {
     let totalSpentToday = 0;
     const catMap = {};
@@ -363,15 +363,15 @@ async function executeNightlyReminder(userNumber, isManual = false) {
       .join('\n');
 
     message =
-      `🌙 *Rekap Pengeluaran Hari Ini (22:30)*\n\n` +
+      `☾ *Rekap Pengeluaran Hari Ini (22:30)*\n\n` +
       `Tercatat *${todayExpenses.length} pengeluaran*:\n` +
-      `• 💸 *Total Keluar:* ${formatRupiah(totalSpentToday)}\n\n` +
+      `• ▣ *Total Keluar:* ${formatRupiah(totalSpentToday)}\n\n` +
       `*Rincian:*\n` +
       `${catLines}\n\n` +
       `═══════════════════════\n` +
-      `• 🍚 Sisa kuota makanan: ${formatRupiah(foodStatus.remaining)}\n` +
+      `• ☰ Sisa kuota makanan: ${formatRupiah(foodStatus.remaining)}\n` +
       `• ⏳ Jatah aman harian: ${formatRupiah(foodStatus.dailyAllowance)}/hari (sisa ${cycle.daysRemaining} hari)\n\n` +
-      `_Selamat beristirahat! 💤_`;
+      `_Selamat beristirahat! ☾_`;
   }
 
   try {
@@ -409,10 +409,10 @@ async function executeWeeklyInsight(userNumber, isManual = false) {
       .join('\n');
 
     const message =
-      `📊 *INSIGHT MINGGUAN*\n` +
-      `🗓️ *Siklus:* ${data.periode_siklus} (sisa ${data.sisa_hari_ke_gajian} hari)\n\n` +
-      `• 💸 *Pengeluaran siklus ini:* ${formatRupiah(data.total_pengeluaran_siklus)}\n` +
-      `• 📉 *Siklus lalu:* ${formatRupiah(data.perbandingan_siklus_lalu.total_pengeluaran)}\n` +
+      `▮ *INSIGHT MINGGUAN*\n` +
+      `⏰ *Siklus:* ${data.periode_siklus} (sisa ${data.sisa_hari_ke_gajian} hari)\n\n` +
+      `• ▣ *Pengeluaran siklus ini:* ${formatRupiah(data.total_pengeluaran_siklus)}\n` +
+      `• ▾ *Siklus lalu:* ${formatRupiah(data.perbandingan_siklus_lalu.total_pengeluaran)}\n` +
       (top ? `• ⚠️ *Paling boros:* ${top.kategori} (${formatRupiah(top.nominal)})\n` : '') +
       (anomalies ? `\n⚠️ *Kenaikan mencolok:*\n${anomalies}\n` : '') +
       `\n_Ketik \`budget\` untuk rincian lengkap._`;

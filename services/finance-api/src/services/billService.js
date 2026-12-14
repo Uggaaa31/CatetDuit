@@ -15,7 +15,7 @@ const BILL_SCHEDULES = [
     name: 'WiFi (Internet Rumah)',
     dueDay: 27,
     category: 'Listrik, Air & Wifi',
-    icon: '📶',
+    icon: '⌗',
     note: 'Jatuh tempo akhir bulan agar koneksi internet tetap lancar',
     exampleCmd: 'wifi 350rb',
   },
@@ -23,7 +23,7 @@ const BILL_SCHEDULES = [
     name: 'Air & Listrik (PDAM & PLN)',
     dueDay: 2,
     category: 'Listrik, Air & Wifi',
-    icon: '💡',
+    icon: '▸',
     note: 'Jatuh tempo awal bulan untuk token/listrik & iuran air',
     exampleCmd: 'listrik 200rb, air 100rb',
   },
@@ -247,7 +247,7 @@ async function generateBillReport(userNumber) {
 
   if (bills.length === 0) {
     return (
-      `📋 *TAGIHAN RUTIN KOSONG*\n\n` +
+      `▤ *TAGIHAN RUTIN KOSONG*\n\n` +
       `Tambahkan misalnya:\n` +
       `• \`tambah tagihan wifi 350rb tgl 27\`\n` +
       `• \`tambah tagihan listrik 200rb tgl 2\``
@@ -256,15 +256,15 @@ async function generateBillReport(userNumber) {
 
   const lines = bills.map((bill, idx) => {
     const schedule = findSchedule(bill.name);
-    const icon = (schedule && schedule.icon) || '📋';
+    const icon = (schedule && schedule.icon) || '▤';
     const statusText = buildDueLabel(bill.dueDay, todayDate, daysInMonth);
     const amountText = bill.amount > 0 ? formatRupiah(bill.amount) : '_(belum diisi)_';
 
     return (
       `${idx + 1}. ${icon} *${bill.name}*${statusText}\n` +
-      `   • 💰 Nominal: ${amountText}\n` +
-      `   • 📅 Jatuh Tempo: Setiap tgl ${bill.dueDay}\n` +
-      `   • 🏷️ Kategori: ${bill.category}`
+      `   • ▣ Nominal: ${amountText}\n` +
+      `   • ⏰ Jatuh Tempo: Setiap tgl ${bill.dueDay}\n` +
+      `   • ◆ Kategori: ${bill.category}`
     );
   });
 
@@ -275,10 +275,10 @@ async function generateBillReport(userNumber) {
   const belumDiisi = bills.filter((b) => !(b.amount > 0));
 
   return (
-    `📋 *DAFTAR TAGIHAN RUTIN*\n\n` +
+    `▤ *DAFTAR TAGIHAN RUTIN*\n\n` +
     lines.join('\n\n') +
     `\n\n═══════════════════════\n` +
-    `💰 *Total Tagihan:* ${formatRupiah(totalFixed)}\n` +
+    `▣ *Total Tagihan:* ${formatRupiah(totalFixed)}\n` +
     (belumDiisi.length > 0
       ? `• Belum ada nominal: ${belumDiisi.map((b) => b.name).join(', ')}\n`
       : '') +

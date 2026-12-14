@@ -68,12 +68,12 @@ router.post('/', async (req, res) => {
       const budgetStatus = await checkBudgetStatus(userNumber, tx.category);
       if (budgetStatus.hasBudget) {
         if (budgetStatus.isOverbudget) {
-          budgetAlert = `\n🚨 *Overbudget:* '${tx.category}' melebihi limit! (Terpakai: ${formatRupiah(budgetStatus.totalSpent)} / Limit: ${formatRupiah(budgetStatus.monthlyLimit)})\n`;
+          budgetAlert = `\n⚠ *Overbudget:* '${tx.category}' melebihi limit! (Terpakai: ${formatRupiah(budgetStatus.totalSpent)} / Limit: ${formatRupiah(budgetStatus.monthlyLimit)})\n`;
         } else if (budgetStatus.isDailyCategory || budgetStatus.todayDailyLimit > 0) {
           if (budgetStatus.isTodayOver) {
             budgetAlert = `\n⚠️ *Batas Hari Ini (${tx.category}):* Terpakai ${formatRupiah(budgetStatus.todaySpent)} dari jatah ${formatRupiah(budgetStatus.todayDailyLimit)} (lebih ${formatRupiah(Math.abs(budgetStatus.todayDailyRemaining))}). Sisa jatah besok: ${formatRupiah(budgetStatus.nextDayAllowance)}/hari\n`;
           } else {
-            budgetAlert = `\n📊 *Batas Hari Ini (${tx.category}):* Terpakai ${formatRupiah(budgetStatus.todaySpent)} dari jatah ${formatRupiah(budgetStatus.todayDailyLimit)}. Sisa hari ini: ${formatRupiah(budgetStatus.todayDailyRemaining)}\n`;
+            budgetAlert = `\n▮ *Batas Hari Ini (${tx.category}):* Terpakai ${formatRupiah(budgetStatus.todaySpent)} dari jatah ${formatRupiah(budgetStatus.todayDailyLimit)}. Sisa hari ini: ${formatRupiah(budgetStatus.todayDailyRemaining)}\n`;
           }
         } else if (budgetStatus.isWarning) {
           budgetAlert = `\n⚠️ *Perhatian:* '${tx.category}' mencapai ${budgetStatus.percentage}% (Sisa: ${formatRupiah(budgetStatus.remaining)})\n`;
@@ -89,19 +89,19 @@ router.post('/', async (req, res) => {
       sourceLabel = `${bankName} (Notifikasi Email)`;
     }
 
-    const icon = tx.type === 'income' ? '💰' : '💸';
+    const icon = tx.type === 'income' ? '▣' : '▣';
     const label = tx.type === 'income' ? 'Pemasukan' : 'Pengeluaran';
 
     // Kirim notifikasi proaktif ke WhatsApp pengguna!
     const recipient = `${userNumber}@s.whatsapp.net`;
     const notificationText =
-      `🔔 *Transaksi Baru Terdeteksi!*\n\n` +
-      `• 🏦 *Sumber:* ${sourceLabel}\n` +
-      `• 🏪 *Merchant/Tujuan:* ${merchantName || '-'}\n` +
+      `⚑ *Transaksi Baru Terdeteksi!*\n\n` +
+      `• ⌂ *Sumber:* ${sourceLabel}\n` +
+      `• ⌂ *Merchant/Tujuan:* ${merchantName || '-'}\n` +
       `• ${icon} *Nominal:* ${formatRupiah(tx.amount)} (${label})\n` +
-      `• 🏷️ *Kategori:* ${tx.category}\n` +
-      `• 📝 *Catatan:* ${tx.description}\n` +
-      `• 📅 *Waktu:* ${dayjs(tx.createdAt).format('DD/MM/YYYY HH:mm')}\n` +
+      `• ◆ *Kategori:* ${tx.category}\n` +
+      `• ✎ *Catatan:* ${tx.description}\n` +
+      `• ⏰ *Waktu:* ${dayjs(tx.createdAt).format('DD/MM/YYYY HH:mm')}\n` +
       budgetAlert +
       `\n_Otomatis tercatat. Ketik *budget* untuk cek saldo._`;
 

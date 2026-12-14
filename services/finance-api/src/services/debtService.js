@@ -68,7 +68,7 @@ async function generateDebtReport(userNumber) {
 
   let loanLines = '';
   if (loans.length > 0) {
-    loanLines = '*📌 PIUTANG (Uang Anda di Orang Lain):*\n';
+    loanLines = '*⚑ PIUTANG (Uang Anda di Orang Lain):*\n';
     loans.forEach((l, idx) => {
       totalLoans += l.amount;
       const desc = l.description ? ` (${l.description})` : '';
@@ -76,12 +76,12 @@ async function generateDebtReport(userNumber) {
       loanLines += `${idx + 1}. *${l.personName}*: ${formatRupiah(l.amount)}${desc} _[${date}]_\n`;
     });
   } else {
-    loanLines = '*📌 PIUTANG:* Tidak ada piutang.\n';
+    loanLines = '*⚑ PIUTANG:* Tidak ada piutang.\n';
   }
 
   let debtLines = '';
   if (myDebts.length > 0) {
-    debtLines = '\n*📌 HUTANG (Kewajiban Harus Dibayar):*\n';
+    debtLines = '\n*⚑ HUTANG (Kewajiban Harus Dibayar):*\n';
     myDebts.forEach((d, idx) => {
       totalDebts += d.amount;
       const desc = d.description ? ` (${d.description})` : '';
@@ -89,16 +89,16 @@ async function generateDebtReport(userNumber) {
       debtLines += `${idx + 1}. *${d.personName}*: ${formatRupiah(d.amount)}${desc} _[${date}]_\n`;
     });
   } else {
-    debtLines = '\n*📌 HUTANG:* Tidak ada hutang. Bersih! ✅\n';
+    debtLines = '\n*⚑ HUTANG:* Tidak ada hutang. Bersih! ✅\n';
   }
 
   return (
-    `📒 *BUKU CATATAN HUTANG & PIUTANG*\n\n` +
+    `▤ *BUKU CATATAN HUTANG & PIUTANG*\n\n` +
     loanLines +
     debtLines +
     `\n═══════════════════════\n` +
-    `• 📥 *Total Piutang:* ${formatRupiah(totalLoans)}\n` +
-    `• 📤 *Total Hutang:* ${formatRupiah(totalDebts)}\n\n` +
+    `• ⇩ *Total Piutang:* ${formatRupiah(totalLoans)}\n` +
+    `• ⇧ *Total Hutang:* ${formatRupiah(totalDebts)}\n\n` +
     `_Ketik \`lunas [nama]\` untuk menandai pelunasan._`
   );
 }

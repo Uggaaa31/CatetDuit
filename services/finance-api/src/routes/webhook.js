@@ -328,11 +328,11 @@ async function executeCrossPocketOperation(userNumber, from, pocketData) {
     return await sendWhatsAppMessage(
       from,
       `⚠️ *Subsidi Silang Tidak Cukup*\n\n` +
-        `• 📝 *Catatan:* ${description}\n` +
-        `• 💰 *Total:* ${formatRupiah(amount)}\n` +
-        `• 📊 Sisa kuota ${itemCategory}: ${formatRupiah(itemAvailable)}\n` +
+        `• ✎ *Catatan:* ${description}\n` +
+        `• ▣ *Total:* ${formatRupiah(amount)}\n` +
+        `• ▮ Sisa kuota ${itemCategory}: ${formatRupiah(itemAvailable)}\n` +
         `• ❗ Kurang: *${formatRupiah(shortfall)}*\n` +
-        `• 📦 Sisa kuota ${donorCategory}: ${formatRupiah(donorAvailable)}\n\n` +
+        `• ▤ Sisa kuota ${donorCategory}: ${formatRupiah(donorAvailable)}\n\n` +
         `_Sisa kuota ${donorCategory} tidak cukup menambal._`
     );
   }
@@ -379,14 +379,14 @@ async function executeCrossPocketOperation(userNumber, from, pocketData) {
 
   const reply =
     `✅ *Pengeluaran Dicatat (Subsidi Antar Kantong)*\n\n` +
-    `• 📝 *Catatan:* ${description}\n` +
-    `• 💰 *Total:* ${formatRupiah(amount)}\n\n` +
+    `• ✎ *Catatan:* ${description}\n` +
+    `• ▣ *Total:* ${formatRupiah(amount)}\n\n` +
     `*Pemotongan:*\n` +
     (primaryAmount > 0
       ? `1. ${itemCategory}: *${formatRupiah(primaryAmount)}* (kuota habis)\n` +
         `2. ${donorCategory}: *${formatRupiah(subsidyAmount)}* (menambal kekurangan)\n`
       : `1. ${donorCategory}: *${formatRupiah(subsidyAmount)}* (ditambal penuh)\n`) +
-    `• 📊 Sisa kuota ${donorCategory}: ${formatRupiah(donorAfter.remaining)}\n\n` +
+    `• ▮ Sisa kuota ${donorCategory}: ${formatRupiah(donorAfter.remaining)}\n\n` +
     `_Ketik *batal* jika keliru._`;
 
   return await sendWhatsAppMessage(from, reply);
@@ -402,9 +402,9 @@ async function executePocketShiftOperation(userNumber, from, shiftData) {
 
   const reply =
     `✅ *Anggaran Berhasil Dipindahkan!*\n\n` +
-    `• 💰 *Nominal:* ${formatRupiah(result.amount)}\n` +
-    `• 📤 *Dari:* ${result.fromCategory} (sisa: ${formatRupiah(result.fromRemaining)})\n` +
-    `• 📥 *Ke:* ${result.toCategory} (sisa: ${formatRupiah(result.toRemaining)})\n\n` +
+    `• ▣ *Nominal:* ${formatRupiah(result.amount)}\n` +
+    `• ⇧ *Dari:* ${result.fromCategory} (sisa: ${formatRupiah(result.fromRemaining)})\n` +
+    `• ⇩ *Ke:* ${result.toCategory} (sisa: ${formatRupiah(result.toRemaining)})\n\n` +
     `_Ketik *budget* untuk melihat status anggaran._`;
 
   return await sendWhatsAppMessage(from, reply);
@@ -441,9 +441,9 @@ async function executeTransferOperation(userNumber, from, transferData) {
 
     const reply =
       `✅ *Alokasi SeaBank Berhasil Dicatat!*\n\n` +
-      `• 🛡️ *Dana Darurat:* Rp 500.000\n` +
-      `• 📈 *Tabungan:* Rp 300.000\n` +
-      `• 💰 *Total:* ${formatRupiah(finalAmount)}\n\n` +
+      `• ◘ *Dana Darurat:* Rp 500.000\n` +
+      `• ▲ *Tabungan:* Rp 300.000\n` +
+      `• ▣ *Total:* ${formatRupiah(finalAmount)}\n\n` +
       `_Ketik *budget* untuk melihat status kuota tabungan._`;
 
     return await sendWhatsAppMessage(from, reply);
@@ -453,9 +453,9 @@ async function executeTransferOperation(userNumber, from, transferData) {
   if (transferType === 'bank_to_bank' || (toTarget && toTarget.toLowerCase().includes('jago'))) {
     const reply =
       `✅ *Pindah Saldo Bank Berhasil Dicatat!*\n\n` +
-      `• 📤 *Dari:* ${fromBank || 'BSI'}\n` +
-      `• 📥 *Ke:* ${toTarget || 'Bank Jago'}\n` +
-      `• 💰 *Nominal:* ${formatRupiah(numAmount)}\n\n` +
+      `• ⇧ *Dari:* ${fromBank || 'BSI'}\n` +
+      `• ⇩ *Ke:* ${toTarget || 'Bank Jago'}\n` +
+      `• ▣ *Nominal:* ${formatRupiah(numAmount)}\n\n` +
       `_Saldo siap dipakai untuk kebutuhan harian._`;
 
     return await sendWhatsAppMessage(from, reply);
@@ -480,14 +480,14 @@ async function executeTransferOperation(userNumber, from, transferData) {
 
     const budgetStatus = await checkBudgetStatus(userNumber, tx.category);
     const budgetNote = budgetStatus.hasBudget
-      ? `\n📊 *Sisa kuota ${tx.category}:* ${formatRupiah(budgetStatus.remaining)}`
+      ? `\n▮ *Sisa kuota ${tx.category}:* ${formatRupiah(budgetStatus.remaining)}`
       : '';
 
     const reply =
       `✅ *Transfer Berhasil Dicatat!*\n\n` +
-      `• 👤 *Tujuan:* ${person}\n` +
-      `• 💰 *Nominal:* ${formatRupiah(tx.amount)}\n` +
-      `• 🏷️ *Kategori:* ${tx.category}` +
+      `• ◇ *Tujuan:* ${person}\n` +
+      `• ▣ *Nominal:* ${formatRupiah(tx.amount)}\n` +
+      `• ◆ *Kategori:* ${tx.category}` +
       budgetNote +
       `\n\n_Ketik *batal* jika keliru._`;
 
@@ -510,14 +510,14 @@ async function executeTransferOperation(userNumber, from, transferData) {
   const budgetStatus = await checkBudgetStatus(userNumber, targetCategory);
   let budgetNote = '';
   if (budgetStatus.hasBudget) {
-    budgetNote = `\n📊 *Sisa Kuota ${targetCategory}:* ${formatRupiah(budgetStatus.remaining)}`;
+    budgetNote = `\n▮ *Sisa Kuota ${targetCategory}:* ${formatRupiah(budgetStatus.remaining)}`;
   }
 
   const reply =
     `✅ *Alokasi Kantong Berhasil Dicatat!*\n\n` +
-    `• 📥 *Tujuan:* ${toTarget || targetCategory}\n` +
-    `• 💰 *Nominal:* ${formatRupiah(numAmount)}\n` +
-    `• 🏷️ *Kategori:* ${targetCategory}` +
+    `• ⇩ *Tujuan:* ${toTarget || targetCategory}\n` +
+    `• ▣ *Nominal:* ${formatRupiah(numAmount)}\n` +
+    `• ◆ *Kategori:* ${targetCategory}` +
     budgetNote +
     `\n\n_Ketik *budget* untuk melihat sisa kuota._`;
 
@@ -555,16 +555,16 @@ async function executeTransactionsOperation(userNumber, from, items, sourceLabel
 
     let reply =
       `✅ *${label} Dicatat*\n\n` +
-      `• 💰 *Nominal:* ${formatRupiah(tx.amount)}\n` +
-      `• 🏷️ *Kategori:* ${tx.category}\n` +
-      `• 📝 *Catatan:* ${tx.description}\n`;
+      `• ▣ *Nominal:* ${formatRupiah(tx.amount)}\n` +
+      `• ◆ *Kategori:* ${tx.category}\n` +
+      `• ✎ *Catatan:* ${tx.description}\n`;
 
     if (tx.merchantName) {
-      reply += `• 🏪 *Toko:* ${tx.merchantName}\n`;
+      reply += `• ⌂ *Toko:* ${tx.merchantName}\n`;
     }
 
     if (customDate) {
-      reply += `• 📅 *Tanggal:* ${dayjs(tx.createdAt).format('DD/MM/YYYY')}\n`;
+      reply += `• ⏰ *Tanggal:* ${dayjs(tx.createdAt).format('DD/MM/YYYY')}\n`;
     }
 
     if (items[0].ruleKeyword) {
@@ -575,17 +575,17 @@ async function executeTransactionsOperation(userNumber, from, items, sourceLabel
       const budgetStatus = await checkBudgetStatus(userNumber, tx.category);
       if (budgetStatus.hasBudget) {
         if (budgetStatus.isOverbudget) {
-          reply += `\n🚨 *Overbudget:* Kuota '${tx.category}' sudah melebihi batas! (Terpakai: ${formatRupiah(budgetStatus.totalSpent)} / Limit: ${formatRupiah(budgetStatus.monthlyLimit)})`;
+          reply += `\n⚠ *Overbudget:* Kuota '${tx.category}' sudah melebihi batas! (Terpakai: ${formatRupiah(budgetStatus.totalSpent)} / Limit: ${formatRupiah(budgetStatus.monthlyLimit)})`;
         } else if (budgetStatus.isDailyCategory || budgetStatus.todayDailyLimit > 0) {
           if (budgetStatus.isTodayOver) {
             reply += `\n⚠️ *Jatah Hari Ini:* Keluar ${formatRupiah(budgetStatus.todaySpent)} (Lebih ${formatRupiah(Math.abs(budgetStatus.todayDailyRemaining))} dari jatah ${formatRupiah(budgetStatus.todayDailyLimit)})`;
           } else {
-            reply += `\n💡 *Jatah Hari Ini:* Sisa ${formatRupiah(budgetStatus.todayDailyRemaining)} (dari ${formatRupiah(budgetStatus.todayDailyLimit)})\n📊 *Sisa Kuota Bulanan:* ${formatRupiah(budgetStatus.remaining)}`;
+            reply += `\n▸ *Jatah Hari Ini:* Sisa ${formatRupiah(budgetStatus.todayDailyRemaining)} (dari ${formatRupiah(budgetStatus.todayDailyLimit)})\n▮ *Sisa Kuota Bulanan:* ${formatRupiah(budgetStatus.remaining)}`;
           }
         } else if (budgetStatus.isWarning) {
           reply += `\n⚠️ *Perhatian:* Sisa kuota ${tx.category} tinggal ${formatRupiah(budgetStatus.remaining)} (${budgetStatus.percentage}% terpakai)`;
         } else {
-          reply += `\n📊 *Sisa Kuota ${tx.category}:* ${formatRupiah(budgetStatus.remaining)}`;
+          reply += `\n▮ *Sisa Kuota ${tx.category}:* ${formatRupiah(budgetStatus.remaining)}`;
         }
       }
     }
@@ -628,18 +628,18 @@ async function executeTransactionsOperation(userNumber, from, items, sourceLabel
 
   let itemListText = '';
   createdTxs.forEach((tx, idx) => {
-    const icon = tx.type === 'income' ? '💰' : '💸';
+    const icon = tx.type === 'income' ? '▣' : '▣';
     const merch = tx.merchantName ? ` (@${tx.merchantName})` : '';
     itemListText += `${idx + 1}. ${icon} ${tx.description}${merch} — *${formatRupiah(tx.amount)}* _(${tx.category})_\n`;
   });
 
   let summaryText = '';
   if (totalExpense > 0 && totalIncome > 0) {
-    summaryText = `💸 *Total Keluar:* ${formatRupiah(totalExpense)}\n💰 *Total Masuk:* ${formatRupiah(totalIncome)}`;
+    summaryText = `▣ *Total Keluar:* ${formatRupiah(totalExpense)}\n▣ *Total Masuk:* ${formatRupiah(totalIncome)}`;
   } else if (totalIncome > 0) {
-    summaryText = `💰 *Total Masuk:* ${formatRupiah(totalIncome)}`;
+    summaryText = `▣ *Total Masuk:* ${formatRupiah(totalIncome)}`;
   } else {
-    summaryText = `💸 *Total Keluar:* ${formatRupiah(totalExpense)}`;
+    summaryText = `▣ *Total Keluar:* ${formatRupiah(totalExpense)}`;
   }
 
   let budgetAlerts = [];
@@ -648,12 +648,12 @@ async function executeTransactionsOperation(userNumber, from, items, sourceLabel
     const budgetStatus = await checkBudgetStatus(userNumber, cat);
     if (budgetStatus.hasBudget) {
       if (budgetStatus.isOverbudget) {
-        budgetAlerts.push(`🚨 *${cat}* melebihi batas kuota!`);
+        budgetAlerts.push(`⚠ *${cat}* melebihi batas kuota!`);
       } else if (budgetStatus.isDailyCategory || budgetStatus.todayDailyLimit > 0) {
         if (budgetStatus.isTodayOver) {
           budgetAlerts.push(`⚠️ *Jatah Hari Ini (${cat}):* Lebih ${formatRupiah(Math.abs(budgetStatus.todayDailyRemaining))}`);
         } else {
-          budgetAlerts.push(`💡 *Jatah Hari Ini (${cat}):* Sisa ${formatRupiah(budgetStatus.todayDailyRemaining)}`);
+          budgetAlerts.push(`▸ *Jatah Hari Ini (${cat}):* Sisa ${formatRupiah(budgetStatus.todayDailyRemaining)}`);
         }
       } else if (budgetStatus.isWarning) {
         budgetAlerts.push(`⚠️ *${cat}* sudah ${budgetStatus.percentage}% terpakai (Sisa: ${formatRupiah(budgetStatus.remaining)})`);
@@ -1037,7 +1037,7 @@ router.post('/webhook', async (req, res) => {
           description = items
             .map((i) => `${i.qty > 1 ? `${i.qty}x ` : ''}${i.name} (${formatRupiah(i.price)})`)
             .join(', ');
-          itemListText = '\n*📋 Rincian Barang:*';
+          itemListText = '\n*▤ Rincian Barang:*';
           items.forEach((item, idx) => {
             const qtyStr = item.qty > 1 ? ` (${item.qty}x)` : '';
             itemListText += `\n${idx + 1}. ${item.name}${qtyStr} — ${formatRupiah(item.price)}`;
@@ -1069,7 +1069,7 @@ router.post('/webhook', async (req, res) => {
               if (budgetStatus.isTodayOver) {
                 budgetAlert = `\n\n⚠️ *Jatah Hari Ini:* Keluar ${formatRupiah(budgetStatus.todaySpent)} (Lebih ${formatRupiah(Math.abs(budgetStatus.todayDailyRemaining))} dari jatah ${formatRupiah(budgetStatus.todayDailyLimit)})`;
               } else {
-                budgetAlert = `\n\n💡 *Jatah Hari Ini:* Sisa ${formatRupiah(budgetStatus.todayDailyRemaining)} (dari ${formatRupiah(budgetStatus.todayDailyLimit)})\n📊 *Sisa Kuota Bulanan:* ${formatRupiah(budgetStatus.remaining)}`;
+                budgetAlert = `\n\n▸ *Jatah Hari Ini:* Sisa ${formatRupiah(budgetStatus.todayDailyRemaining)} (dari ${formatRupiah(budgetStatus.todayDailyLimit)})\n▮ *Sisa Kuota Bulanan:* ${formatRupiah(budgetStatus.remaining)}`;
               }
             } else if (budgetStatus.isWarning) {
               budgetAlert = `\n\n⚠️ *Perhatian:* Sisa kuota ${tx.category} tinggal ${formatRupiah(budgetStatus.remaining)} (${budgetStatus.percentage}% terpakai)`;
@@ -1082,32 +1082,32 @@ router.post('/webhook', async (req, res) => {
 
         if (receiptType === 'm_banking') {
           reply =
-            `📱 *Bukti Transfer Dicatat*\n\n` +
-            `• 🏦 *Bank:* ${bankName || 'M-Banking'}\n` +
-            `• 👤 *Tujuan:* ${recipientName || merchantName || '-'}\n` +
-            `• 💰 *Nominal:* ${formatRupiah(tx.amount)} _(${tipeLabel})_\n` +
-            `• 🏷️ *Kategori:* ${tx.category}\n` +
-            (notes ? `• 📝 *Keterangan:* ${notes}\n` : '') +
-            `• 📅 *Tanggal:* ${date || dayjs().format('DD/MM/YYYY')}` +
+            `⌗ *Bukti Transfer Dicatat*\n\n` +
+            `• ⌂ *Bank:* ${bankName || 'M-Banking'}\n` +
+            `• ◇ *Tujuan:* ${recipientName || merchantName || '-'}\n` +
+            `• ▣ *Nominal:* ${formatRupiah(tx.amount)} _(${tipeLabel})_\n` +
+            `• ◆ *Kategori:* ${tx.category}\n` +
+            (notes ? `• ✎ *Keterangan:* ${notes}\n` : '') +
+            `• ⏰ *Tanggal:* ${date || dayjs().format('DD/MM/YYYY')}` +
             budgetAlert +
             `\n\n_Ketik *batal* jika keliru._`;
         } else if (receiptType === 'qris') {
           reply =
-            `📱 *Pembayaran QRIS Dicatat*\n\n` +
-            `• 🏪 *Merchant:* ${merchantName || '-'}\n` +
-            (bankName ? `• 🏦 *Aplikasi:* ${bankName}\n` : '') +
-            `• 💰 *Nominal:* ${formatRupiah(tx.amount)} _(${tipeLabel})_\n` +
-            `• 🏷️ *Kategori:* ${tx.category}\n` +
-            `• 📅 *Tanggal:* ${date || dayjs().format('DD/MM/YYYY')}` +
+            `⌗ *Pembayaran QRIS Dicatat*\n\n` +
+            `• ⌂ *Merchant:* ${merchantName || '-'}\n` +
+            (bankName ? `• ⌂ *Aplikasi:* ${bankName}\n` : '') +
+            `• ▣ *Nominal:* ${formatRupiah(tx.amount)} _(${tipeLabel})_\n` +
+            `• ◆ *Kategori:* ${tx.category}\n` +
+            `• ⏰ *Tanggal:* ${date || dayjs().format('DD/MM/YYYY')}` +
             budgetAlert +
             `\n\n_Ketik *batal* jika keliru._`;
         } else {
           reply =
-            `🧾 *Struk Belanja Dicatat*\n\n` +
-            `• 🏪 *Toko:* ${merchantName || '-'}\n` +
-            `• 💰 *Total:* ${formatRupiah(tx.amount)} _(${tipeLabel})_\n` +
-            `• 🏷️ *Kategori:* ${tx.category}\n` +
-            `• 📅 *Tanggal:* ${date || dayjs().format('DD/MM/YYYY')}\n` +
+            `▤ *Struk Belanja Dicatat*\n\n` +
+            `• ⌂ *Toko:* ${merchantName || '-'}\n` +
+            `• ▣ *Total:* ${formatRupiah(tx.amount)} _(${tipeLabel})_\n` +
+            `• ◆ *Kategori:* ${tx.category}\n` +
+            `• ⏰ *Tanggal:* ${date || dayjs().format('DD/MM/YYYY')}\n` +
             itemListText +
             budgetAlert +
             `\n\n_Ketik *batal* jika keliru._`;
@@ -1312,9 +1312,9 @@ router.post('/webhook', async (req, res) => {
 
         const reply =
           `♻️ *DATA KEUANGAN BERHASIL DI-RESET*\n\n` +
-          `• 🗑️ Total Dihapus: ${count} transaksi\n` +
-          `• 💰 Saldo Kas: Rp 0\n` +
-          `• 🎯 Anggaran: Kembali ke standar Rp 4.600.000\n\n` +
+          `• ✖ Total Dihapus: ${count} transaksi\n` +
+          `• ▣ Saldo Kas: Rp 0\n` +
+          `• ◆ Anggaran: Kembali ke standar Rp 4.600.000\n\n` +
           `_Buku kas telah bersih dan siap digunakan kembali._`;
 
         return await sendWhatsAppMessage(from, reply);
@@ -1380,7 +1380,7 @@ router.post('/webhook', async (req, res) => {
             try {
               const status = await checkBudgetStatus(userNumber, targetTx.category);
               if (status && status.hasBudget) {
-                budgetInfo = `\n\n📊 *Sisa Kuota ${targetTx.category}:* ${formatRupiah(status.remaining)}`;
+                budgetInfo = `\n\n▮ *Sisa Kuota ${targetTx.category}:* ${formatRupiah(status.remaining)}`;
               }
             } catch (err) {
               console.error('[conversational_edit:delete] Gagal hitung budget:', err.message);
@@ -1388,10 +1388,10 @@ router.post('/webhook', async (req, res) => {
           }
 
           const cancelReply =
-            `🗑️ *Transaksi Dibatalkan!*\n\n` +
-            `• 📝 *Catatan:* ${targetTx.description}\n` +
-            `• 🏷️ *Kategori:* ${targetTx.category}\n` +
-            `• 💰 *Nominal:* ${formatRupiah(targetTx.amount)}` +
+            `✖ *Transaksi Dibatalkan!*\n\n` +
+            `• ✎ *Catatan:* ${targetTx.description}\n` +
+            `• ◆ *Kategori:* ${targetTx.category}\n` +
+            `• ▣ *Nominal:* ${formatRupiah(targetTx.amount)}` +
             budgetInfo;
 
           return await sendWhatsAppMessage(from, cancelReply);
@@ -1405,20 +1405,20 @@ router.post('/webhook', async (req, res) => {
         if (subAction === 'edit_amount') {
           const oldAmt = targetTx.amount;
           updateData.amount = newAmount;
-          changeBullet = `💰 Nominal: *${formatRupiah(oldAmt)}* ➔ *${formatRupiah(newAmount)}*`;
+          changeBullet = `▣ Nominal: *${formatRupiah(oldAmt)}* ➔ *${formatRupiah(newAmount)}*`;
         } else if (subAction === 'edit_category') {
           const oldCat = targetTx.category;
           const targetCategory = matchCategory(categoryInput) || categoryInput;
           updateData.category = targetCategory;
-          changeBullet = `🏷️ Kategori: *${oldCat}* ➔ *${targetCategory}*`;
+          changeBullet = `◆ Kategori: *${oldCat}* ➔ *${targetCategory}*`;
         } else if (subAction === 'edit_description') {
           const oldDesc = targetTx.description;
           updateData.description = newDescription;
-          changeBullet = `📝 Catatan: *${oldDesc}* ➔ *${newDescription}*`;
+          changeBullet = `✎ Catatan: *${oldDesc}* ➔ *${newDescription}*`;
           const autoCat = detectCategory(newDescription, targetTx.type, targetTx.amount) || matchCategory(newDescription);
           if (autoCat && autoCat !== targetTx.category) {
             updateData.category = autoCat;
-            changeBullet += `\n• 🏷️ Kategori otomatis dialihkan ke: *${autoCat}*`;
+            changeBullet += `\n• ◆ Kategori otomatis dialihkan ke: *${autoCat}*`;
           }
         }
 
@@ -1436,7 +1436,7 @@ router.post('/webhook', async (req, res) => {
               if (todayStatus.isTodayOver) {
                 budgetContext = `\n\n⚠️ *Jatah Hari Ini:* Keluar ${formatRupiah(todayStatus.todaySpent)} (Lebih ${formatRupiah(Math.abs(todayStatus.todayDailyRemaining))} dari jatah ${formatRupiah(todayStatus.todayDailyLimit)})`;
               } else {
-                budgetContext = `\n\n💡 *Jatah Hari Ini:* Sisa ${formatRupiah(todayStatus.todayDailyRemaining)} (dari ${formatRupiah(todayStatus.todayDailyLimit)})\n📊 *Sisa Kuota Bulanan:* ${formatRupiah(todayStatus.remaining)}`;
+                budgetContext = `\n\n▸ *Jatah Hari Ini:* Sisa ${formatRupiah(todayStatus.todayDailyRemaining)} (dari ${formatRupiah(todayStatus.todayDailyLimit)})\n▮ *Sisa Kuota Bulanan:* ${formatRupiah(todayStatus.remaining)}`;
               }
             }
           } catch (err) {
@@ -1448,9 +1448,9 @@ router.post('/webhook', async (req, res) => {
           `✏️ *Transaksi Diralat*\n\n` +
           `• ${changeBullet}\n\n` +
           `*Data Sekarang:*\n` +
-          `• 📝 ${updatedTx.description}\n` +
-          `• 🏷️ ${updatedTx.category}\n` +
-          `• 💰 ${formatRupiah(updatedTx.amount)}` +
+          `• ✎ ${updatedTx.description}\n` +
+          `• ◆ ${updatedTx.category}\n` +
+          `• ▣ ${formatRupiah(updatedTx.amount)}` +
           budgetContext;
 
         return await sendWhatsAppMessage(from, replyMsg);
@@ -1505,11 +1505,11 @@ router.post('/webhook', async (req, res) => {
           const budgetStatus = await checkBudgetStatus(userNumber, updatedTx.category);
           if (budgetStatus.hasBudget) {
             if (budgetStatus.isOverbudget) {
-              budgetAlert = `\n\n🚨 *Overbudget:* Kuota '${updatedTx.category}' sudah melebihi batas! (Terpakai: ${formatRupiah(budgetStatus.totalSpent)} / Limit: ${formatRupiah(budgetStatus.monthlyLimit)})`;
+              budgetAlert = `\n\n⚠ *Overbudget:* Kuota '${updatedTx.category}' sudah melebihi batas! (Terpakai: ${formatRupiah(budgetStatus.totalSpent)} / Limit: ${formatRupiah(budgetStatus.monthlyLimit)})`;
             } else if (budgetStatus.isWarning) {
               budgetAlert = `\n\n⚠️ *Perhatian:* Sisa kuota ${updatedTx.category} tinggal ${formatRupiah(budgetStatus.remaining)} (${budgetStatus.percentage}% terpakai)`;
             } else {
-              budgetAlert = `\n\n📊 *Sisa Kuota ${updatedTx.category}:* ${formatRupiah(budgetStatus.remaining)}`;
+              budgetAlert = `\n\n▮ *Sisa Kuota ${updatedTx.category}:* ${formatRupiah(budgetStatus.remaining)}`;
             }
           }
         }
@@ -1517,9 +1517,9 @@ router.post('/webhook', async (req, res) => {
         const editReply =
           `✏️ *Transaksi Terakhir Diperbarui*\n\n` +
           `• ${changeNote}\n` +
-          `• 📝 *Catatan:* ${updatedTx.description}\n` +
-          `• 🏷️ *Kategori:* ${updatedTx.category}\n` +
-          `• 💰 *Nominal:* ${formatRupiah(updatedTx.amount)}` +
+          `• ✎ *Catatan:* ${updatedTx.description}\n` +
+          `• ◆ *Kategori:* ${updatedTx.category}\n` +
+          `• ▣ *Nominal:* ${formatRupiah(updatedTx.amount)}` +
           budgetAlert +
           `\n\n_Ketik *batal* jika keliru._`;
 
@@ -1628,16 +1628,16 @@ router.post('/webhook', async (req, res) => {
         if (updatedTx.type === 'expense') {
           const budgetStatus = await checkBudgetStatus(userNumber, targetCategory);
           if (budgetStatus.hasBudget) {
-            budgetAlert = `\n\n📊 *Sisa Kuota ${targetCategory}:* ${formatRupiah(budgetStatus.remaining)}`;
+            budgetAlert = `\n\n▮ *Sisa Kuota ${targetCategory}:* ${formatRupiah(budgetStatus.remaining)}`;
           }
         }
 
         const reply =
           `✏️ *Kategori Berhasil Diperbarui*\n\n` +
-          `• 📝 *Catatan:* ${updatedTx.description}\n` +
-          `• 🏷️ *Kategori:* ${oldCategory} ➔ *${targetCategory}*\n` +
-          `• 💰 *Nominal:* ${formatRupiah(updatedTx.amount)}\n` +
-          `• 📅 *Tanggal:* ${dayjs(updatedTx.createdAt).format('DD/MM/YYYY')}` +
+          `• ✎ *Catatan:* ${updatedTx.description}\n` +
+          `• ◆ *Kategori:* ${oldCategory} ➔ *${targetCategory}*\n` +
+          `• ▣ *Nominal:* ${formatRupiah(updatedTx.amount)}\n` +
+          `• ⏰ *Tanggal:* ${dayjs(updatedTx.createdAt).format('DD/MM/YYYY')}` +
           budgetAlert;
 
         return await sendWhatsAppMessage(from, reply);
@@ -1653,15 +1653,15 @@ router.post('/webhook', async (req, res) => {
         const res = await addBill(userNumber, parsed.name, parsed.amount, parsed.dueDay);
         const msg = res.isNew
           ? `✅ *Tagihan Rutin Ditambahkan*\n\n` +
-            `• 📋 Nama: *${res.bill.name}*\n` +
-            `• 💰 Nominal: ${formatRupiah(res.bill.amount)}\n` +
-            `• 📅 Jatuh Tempo: Setiap tgl ${res.bill.dueDay}\n` +
-            `• 🏷️ Kategori: ${res.bill.category}\n\n` +
+            `• ▤ Nama: *${res.bill.name}*\n` +
+            `• ▣ Nominal: ${formatRupiah(res.bill.amount)}\n` +
+            `• ⏰ Jatuh Tempo: Setiap tgl ${res.bill.dueDay}\n` +
+            `• ◆ Kategori: ${res.bill.category}\n\n` +
             `_Bot akan mengingatkan saat mendekati jatuh tempo._`
           : `✅ *Tagihan Rutin '${res.bill.name}' Diperbarui*\n\n` +
-            `• 💰 Nominal: ${formatRupiah(res.bill.amount)}\n` +
-            `• 📅 Jatuh Tempo: Setiap tgl ${res.bill.dueDay}\n` +
-            `• 🏷️ Kategori: ${res.bill.category}`;
+            `• ▣ Nominal: ${formatRupiah(res.bill.amount)}\n` +
+            `• ⏰ Jatuh Tempo: Setiap tgl ${res.bill.dueDay}\n` +
+            `• ◆ Kategori: ${res.bill.category}`;
 
         return await sendWhatsAppMessage(from, msg);
       }
@@ -1675,14 +1675,14 @@ router.post('/webhook', async (req, res) => {
         const budgetStatus = await checkBudgetStatus(userNumber, res.bill.category);
         let budgetAlert = '';
         if (budgetStatus.hasBudget) {
-          budgetAlert = `\n📊 *Sisa kuota ${res.bill.category}:* ${formatRupiah(budgetStatus.remaining)}`;
+          budgetAlert = `\n▮ *Sisa kuota ${res.bill.category}:* ${formatRupiah(budgetStatus.remaining)}`;
         }
 
         const msg =
           `✅ *Pelunasan Tagihan Dicatat*\n\n` +
-          `• 📋 Tagihan: *${res.bill.name}*\n` +
-          `• 💰 Nominal: ${formatRupiah(res.bill.amount)}\n` +
-          `• 🏷️ Kategori: ${res.bill.category}` +
+          `• ▤ Tagihan: *${res.bill.name}*\n` +
+          `• ▣ Nominal: ${formatRupiah(res.bill.amount)}\n` +
+          `• ◆ Kategori: ${res.bill.category}` +
           budgetAlert +
           `\n\n_Ketik *tagihan* untuk melihat status tagihan lainnya._`;
 
@@ -1694,7 +1694,7 @@ router.post('/webhook', async (req, res) => {
         if (!res.success) {
           return await sendWhatsAppMessage(from, `⚠️ ${res.error}`);
         }
-        return await sendWhatsAppMessage(from, `🗑️ Tagihan rutin *${res.bill.name}* telah dinonaktifkan.`);
+        return await sendWhatsAppMessage(from, `✖ Tagihan rutin *${res.bill.name}* telah dinonaktifkan.`);
       }
 
       // 2g-4. BUKU CATATAN HUTANG & PIUTANG
@@ -1714,14 +1714,14 @@ router.post('/webhook', async (req, res) => {
         const isLoan = debt.type === 'loan';
         const title = isLoan ? 'Piutang Baru Dicatat' : 'Hutang Baru Dicatat';
         const personLabel = isLoan ? 'Peminjam' : 'Pemberi Pinjaman';
-        const descText = debt.description ? `\n• 📝 Catatan: ${debt.description}` : '';
+        const descText = debt.description ? `\n• ✎ Catatan: ${debt.description}` : '';
 
         const msg =
-          `📝 *${title}*\n\n` +
-          `• 👤 ${personLabel}: *${debt.personName}*\n` +
-          `• 💰 Nominal: ${formatRupiah(debt.amount)}` +
+          `✎ *${title}*\n\n` +
+          `• ◇ ${personLabel}: *${debt.personName}*\n` +
+          `• ▣ Nominal: ${formatRupiah(debt.amount)}` +
           descText +
-          `\n• 📅 Tanggal: ${dayjs(debt.createdAt).format('DD/MM/YYYY')}\n\n` +
+          `\n• ⏰ Tanggal: ${dayjs(debt.createdAt).format('DD/MM/YYYY')}\n\n` +
           `_Ketik *hutang* untuk cek daftar atau \`lunas ${debt.personName}\` jika sudah lunas._`;
 
         return await sendWhatsAppMessage(from, msg);
@@ -1738,9 +1738,9 @@ router.post('/webhook', async (req, res) => {
 
         const msg =
           `✅ *${title}*\n\n` +
-          `• 👤 Atas Nama: *${res.debt.personName}*\n` +
-          `• 💰 Nominal: ${formatRupiah(res.debt.amount)}\n` +
-          `• 📅 Waktu: ${dayjs(res.debt.paidAt).format('DD/MM/YYYY HH:mm')}`;
+          `• ◇ Atas Nama: *${res.debt.personName}*\n` +
+          `• ▣ Nominal: ${formatRupiah(res.debt.amount)}\n` +
+          `• ⏰ Waktu: ${dayjs(res.debt.paidAt).format('DD/MM/YYYY HH:mm')}`;
 
         return await sendWhatsAppMessage(from, msg);
       }
@@ -1781,8 +1781,8 @@ router.post('/webhook', async (req, res) => {
 
         const reply =
           `✅ *Limit Anggaran Diperbarui*\n\n` +
-          `• 🏷️ *Kategori:* ${matchedCat}\n` +
-          `• 💰 *Limit Baru:* ${formatRupiah(parsed.amount)} / siklus\n\n` +
+          `• ◆ *Kategori:* ${matchedCat}\n` +
+          `• ▣ *Limit Baru:* ${formatRupiah(parsed.amount)} / siklus\n\n` +
           `_Ketik *budget* untuk melihat seluruh status anggaran._`;
 
         return await sendWhatsAppMessage(from, reply);
@@ -1810,8 +1810,8 @@ router.post('/webhook', async (req, res) => {
           return await sendWhatsAppMessage(
             from,
             `${res.isNew ? '✅ *Alias Baru Disimpan!*' : '✅ *Alias Diperbarui!*'}\n\n` +
-              `• 🔑 Kata kunci: *${res.rule.keyword}*\n` +
-              `• 🔄 Diganti jadi: *${res.rule.category}*\n\n` +
+              `• ◆ Kata kunci: *${res.rule.keyword}*\n` +
+              `• ♻ Diganti jadi: *${res.rule.category}*\n\n` +
               `_Setiap Anda menulis "${res.rule.keyword}", otomatis dibaca "${res.rule.category}"._`
           );
         }
@@ -1819,8 +1819,8 @@ router.post('/webhook', async (req, res) => {
         return await sendWhatsAppMessage(
           from,
           `${res.isNew ? '✅ *Aturan Baru Disimpan!*' : '✅ *Aturan Diperbarui!*'}\n\n` +
-            `• 🔑 Kata kunci: *${res.rule.keyword}*\n` +
-            `• 🏷️ Kategori: *${res.rule.category}*\n\n` +
+            `• ◆ Kata kunci: *${res.rule.keyword}*\n` +
+            `• ◆ Kategori: *${res.rule.category}*\n\n` +
             `_Transaksi dengan kata "${res.rule.keyword}" otomatis masuk kategori ini._`
         );
       }
@@ -1830,7 +1830,7 @@ router.post('/webhook', async (req, res) => {
         if (!res.success) {
           return await sendWhatsAppMessage(from, `⚠️ ${res.error}`);
         }
-        return await sendWhatsAppMessage(from, `🗑️ Aturan *${res.rule.keyword}* dinonaktifkan.`);
+        return await sendWhatsAppMessage(from, `✖ Aturan *${res.rule.keyword}* dinonaktifkan.`);
       }
 
       if (parsed.action === 'trigger_weekly_insight') {
@@ -1877,11 +1877,11 @@ router.post('/webhook', async (req, res) => {
         }
 
         const report =
-          `📊 *REKAP KEUANGAN ${label.toUpperCase()}*\n\n` +
-          `• 💰 *Total Pemasukan:* ${formatRupiah(totalIncome)}\n` +
-          `• 💸 *Total Pengeluaran:* ${formatRupiah(totalExpense)}\n` +
-          `• 📈 *Selisih Saldo:* ${formatRupiah(netBalance)}\n` +
-          `• 📝 *Total Transaksi:* ${transactions.length}` +
+          `▮ *REKAP KEUANGAN ${label.toUpperCase()}*\n\n` +
+          `• ▣ *Total Pemasukan:* ${formatRupiah(totalIncome)}\n` +
+          `• ▣ *Total Pengeluaran:* ${formatRupiah(totalExpense)}\n` +
+          `• ▲ *Selisih Saldo:* ${formatRupiah(netBalance)}\n` +
+          `• ✎ *Total Transaksi:* ${transactions.length}` +
           categoryBreakdown +
           `\n\n_Ketik *budget* untuk cek sisa kuota._`;
 
@@ -1896,10 +1896,10 @@ router.post('/webhook', async (req, res) => {
           await prisma.transaction.delete({ where: { id: tx.id } });
 
           const targetedReply =
-            `🗑️ *Transaksi Dibatalkan!*\n\n` +
-            `• 📝 Catatan: ${tx.description}\n` +
-            `• 🏷️ Kategori: ${tx.category}\n` +
-            `• 💰 Nominal: ${formatRupiah(tx.amount)}`;
+            `✖ *Transaksi Dibatalkan!*\n\n` +
+            `• ✎ Catatan: ${tx.description}\n` +
+            `• ◆ Kategori: ${tx.category}\n` +
+            `• ▣ Nominal: ${formatRupiah(tx.amount)}`;
 
           return await sendWhatsAppMessage(from, targetedReply);
         }
@@ -1933,7 +1933,7 @@ router.post('/webhook', async (req, res) => {
             .join('\n');
 
           const undoReply =
-            `🗑️ *${recentTxs.length} Transaksi Dibatalkan!*\n\n` +
+            `✖ *${recentTxs.length} Transaksi Dibatalkan!*\n\n` +
             itemsDeleted;
 
           return await sendWhatsAppMessage(from, undoReply);
@@ -1942,10 +1942,10 @@ router.post('/webhook', async (req, res) => {
         await prisma.transaction.delete({ where: { id: lastTx.id } });
 
         const undoReply =
-          `🗑️ *Transaksi Terakhir Dibatalkan!*\n\n` +
-          `• 📝 *Catatan:* ${lastTx.description}\n` +
-          `• 💰 *Nominal:* ${formatRupiah(lastTx.amount)}\n` +
-          `• 🏷️ *Kategori:* ${lastTx.category}`;
+          `✖ *Transaksi Terakhir Dibatalkan!*\n\n` +
+          `• ✎ *Catatan:* ${lastTx.description}\n` +
+          `• ▣ *Nominal:* ${formatRupiah(lastTx.amount)}\n` +
+          `• ◆ *Kategori:* ${lastTx.category}`;
 
         return await sendWhatsAppMessage(from, undoReply);
       }
@@ -1967,10 +1967,10 @@ router.post('/webhook', async (req, res) => {
           await generateFinancialExcel(transactions, `Laporan Keuangan ${userNumber}`);
 
         const caption =
-          `📊 *Laporan Keuangan Selesai Dibuat!*\n\n` +
-          `• 💰 Total Pemasukan: ${formatRupiah(totalIncome)}\n` +
-          `• 💸 Total Pengeluaran: ${formatRupiah(totalExpense)}\n` +
-          `• 📝 Total Transaksi: ${transactions.length}`;
+          `▮ *Laporan Keuangan Selesai Dibuat!*\n\n` +
+          `• ▣ Total Pemasukan: ${formatRupiah(totalIncome)}\n` +
+          `• ▣ Total Pengeluaran: ${formatRupiah(totalExpense)}\n` +
+          `• ✎ Total Transaksi: ${transactions.length}`;
 
         return await sendWhatsAppDocument(from, exportPath, fileName, caption);
       }
