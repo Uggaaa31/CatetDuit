@@ -1835,7 +1835,11 @@ router.post('/webhook', async (req, res) => {
 
       if (parsed.action === 'trigger_weekly_insight') {
         await sendWhatsAppMessage(from, '⏳ Menyusun insight mingguan dari data Anda...');
-        await executeWeeklyInsight(userNumber, true);
+        const hasil = await executeWeeklyInsight(userNumber, true);
+        // Tanpa data, insight sengaja tidak dikirim; jelaskan supaya tidak terasa menggantung.
+        if (hasil && hasil.reason === 'no_data') {
+          await sendWhatsAppMessage(from, 'Belum ada pengeluaran tercatat di siklus ini, jadi belum ada yang bisa diinsightkan. Catat dulu pengeluaran lewat chat atau foto struk.');
+        }
         return;
       }
 

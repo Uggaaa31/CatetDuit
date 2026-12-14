@@ -910,20 +910,24 @@ class AIInsight(BaseModel):
 
 INSIGHT_PROMPT = {
     "nightly": (
-        "Tulis rekap malam untuk dikirim ke WhatsApp, maksimal 4 baris pendek (tanpa tabel, "
-        "tanpa markdown tebal, pakai *satu bintang* bila perlu).\n"
+        "Tulis rekap malam untuk dikirim ke WhatsApp, 3-4 baris pendek. Setiap baris diawali "
+        "'• ' dan dipisah baris baru, tanpa tabel, tanpa markdown tebal.\n"
         "Isi: (1) total pengeluaran hari ini dan jumlah transaksinya, (2) kategori terbesar hari "
-        "ini, (3) sisa jatah harian kategori Makanan & Minuman bila ada, (4) tutup dengan SATU "
-        "saran atau pertanyaan singkat yang ramah.\n"
+        "ini, (3) sisa jatah harian kategori Makanan & Minuman bila ada, (4) satu saran singkat "
+        "yang ramah di baris terakhir.\n"
         "Pakai HANYA angka dari DATA. Kalau hari ini tidak ada pengeluaran, puji singkat dan "
         "ingatkan supaya tidak lupa mencatat. Jangan menyebut kata 'data', 'JSON', atau 'AI'."
     ),
     "weekly": (
-        "Tulis insight mingguan, maksimal 5 baris pendek (tanpa tabel).\n"
-        "Isi: (1) total pengeluaran siklus ini dibanding siklus lalu, (2) kategori yang naik paling "
-        "tajam (pakai daftar anomali kalau ada), (3) satu hal yang sudah bagus, (4) satu saran "
-        "konkret untuk minggu depan.\n"
-        "Pakai HANYA angka dari DATA. Jangan mengarang angka baru."
+        "Tulis insight mingguan, 3-4 baris pendek. Setiap baris diawali '• ' dan dipisah "
+        "baris baru, tanpa tabel, tanpa markdown tebal.\n"
+        "Isi: (1) total pengeluaran siklus ini; kalau perbandingan_siklus_lalu.tersedia bernilai "
+        "true, bandingkan dengan siklus lalu, kalau false jangan membandingkan dan cukup sebut "
+        "siklus lalu belum punya catatan, (2) kategori terbesar atau yang naik paling tajam "
+        "(pakai daftar anomali kalau ada), (3) satu hal yang sudah bagus, (4) satu saran konkret "
+        "untuk minggu depan di baris terakhir.\n"
+        "Pakai HANYA angka dari DATA. Jangan mengarang angka baru, dan jangan mengomentari "
+        "pengeluaran Rp 0 seolah-olah itu prestasi."
     ),
 }
 

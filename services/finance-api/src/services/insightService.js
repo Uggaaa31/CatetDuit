@@ -81,6 +81,8 @@ async function collectInsightData(userNumber) {
       periode: prevCycle.label,
       total_pengeluaran: Math.round(prevTotal),
       selisih_total: Math.round(facts.total_pengeluaran_siklus - prevTotal),
+      // Siklus lalu tanpa catatan: jangan suruh AI "membandingkan" dengan nol.
+      tersedia: prevTotal > 0,
     },
     anomali_kenaikan: anomalies,
     pengeluaran_terbesar_hari_ini: todayTop.map((tx) => ({
@@ -94,13 +96,14 @@ async function collectInsightData(userNumber) {
 async function generateNightlyInsight(userNumber, senderName = 'Bro') {
   const data = await collectInsightData(userNumber);
   const ai = await generateInsight('nightly', senderName, data);
-  return ai && ai.text ? ai : null;
+  // data ikut dikembalikan supaya pemanggil bisa menilai isinya sebelum mengirim.
+  return ai && ai.text ? { ...ai, data } : null;
 }
 
 async function generateWeeklyInsight(userNumber, senderName = 'Bro') {
   const data = await collectInsightData(userNumber);
   const ai = await generateInsight('weekly', senderName, data);
-  return ai && ai.text ? ai : null;
+  return ai && ai.text ? { ...ai, data } : null;
 }
 
 module.exports = {

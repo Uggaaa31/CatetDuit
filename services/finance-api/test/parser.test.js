@@ -304,6 +304,31 @@ it('typo "internat 100rb" tetap masuk Kuota & Internet', () => {
   assert.strictEqual(r.items[0].category, 'Kuota & Internet');
 });
 
+// --- insight proaktif: jangan kirim kalau tidak ada angka, dan selalu berjudul ---
+it('REGRESI: insight mingguan tidak dikirim saat belum ada pengeluaran', () => {
+  const { hasWeeklyData } = require('../src/services/insightText');
+  assert.strictEqual(hasWeeklyData({ total_pengeluaran_siklus: 0 }), false);
+  assert.strictEqual(hasWeeklyData(null), false);
+  assert.strictEqual(hasWeeklyData({}), false);
+  assert.strictEqual(hasWeeklyData({ total_pengeluaran_siklus: 25000 }), true);
+});
+
+it('REGRESI: rekap malam pakai AI hanya kalau hari ini ada pengeluaran', () => {
+  const { hasNightlyData } = require('../src/services/insightText');
+  assert.strictEqual(hasNightlyData({ pengeluaran_hari_ini: 0 }), false);
+  assert.strictEqual(hasNightlyData(null), false);
+  assert.strictEqual(hasNightlyData({ pengeluaran_hari_ini: 35000 }), true);
+});
+
+it('kepala insight mingguan menyebut judul, periode, dan sisa hari', () => {
+  const { buildWeeklyHeader } = require('../src/services/insightText');
+  const h = buildWeeklyHeader({ periode_siklus: '21 Nov - 20 Dec 2026', sisa_hari_ke_gajian: 7 });
+  assert.ok(h.includes('INSIGHT MINGGUAN'), h);
+  assert.ok(h.includes('21 Nov - 20 Dec 2026'), h);
+  assert.ok(h.includes('sisa 7 hari'), h);
+  assert.ok(h.endsWith('\n\n'), JSON.stringify(h));
+});
+
 // --- teks balasan: wajib bebas emoji 4-byte (non-BMP) ---
 it('REGRESI: tidak ada emoji non-BMP di seluruh sumber balasan', () => {
   const fs = require('fs');

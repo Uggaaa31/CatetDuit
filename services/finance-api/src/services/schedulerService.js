@@ -4,6 +4,7 @@ const { getPayCycleRange, formatRupiah, checkBudgetStatus } = require('./budgetS
 const { sendWhatsAppMessage } = require('./waClient');
 const { detectCategory } = require('./nlpParser');
 const { generateNightlyInsight, generateWeeklyInsight, collectInsightData } = require('./insightService');
+const { hasWeeklyData, hasNightlyData, buildWeeklyHeader, buildNightlyHeader } = require('./insightText');
 const {
   BOT_NUMBERS,
   LID_ALIASES,
@@ -312,9 +313,10 @@ async function executeNightlyReminder(userNumber, isManual = false) {
   // Coba minta AI menulis rekapnya (lebih natural, angka tetap dari database).
   try {
     const ai = await generateNightlyInsight(userNumber, 'Bro');
-    if (ai && ai.text) {
+    // Tanpa pengeluaran hari ini, template di bawah lebih masuk akal daripada AI.
+    if (ai && ai.text && hasNightlyData(ai.data)) {
       const badge = isManual ? '_(Simulasi Pengingat Malam)_\n\n' : '';
-      await sendWhatsAppMessage(userNumber, badge + ai.text);
+      await sendWhatsAppMessage(userNumber, badge + buildNightlyHeader() + ai.text);
       return { success: true, engine: ai.engine || 'ai' };
     }
   } catch (err) {
@@ -392,7 +394,12 @@ async function executeWeeklyInsight(userNumber, isManual = false) {
   try {
     const ai = await generateWeeklyInsight(userNumber, 'Bro');
     if (ai && ai.text) {
-      await sendWhatsAppMessage(userNumber, badge + ai.text);
+      // Belum ada pengeluaran tercatat = tidak ada yang bisa diinsightkan.
+      if (!hasWeeklyData(ai.data)) {
+        console.log(`[scheduler] Insight mingguan dilewati: belum ada pengeluaran tercatat (${userNumber}).`);
+        return { success: false, reason: 'no_data' };
+      }
+      await sendWhatsAppMessage(userNumber, badge + buildWeeklyHeader(ai.data) + ai.text);
       return { success: true, engine: ai.engine || 'ai' };
     }
   } catch (err) {
@@ -402,6 +409,10 @@ async function executeWeeklyInsight(userNumber, isManual = false) {
   // Cadangan: rangkuman dari angka database tanpa AI.
   try {
     const data = await collectInsightData(userNumber);
+    if (!hasWeeklyData(data)) {
+      console.log(`[scheduler] Insight mingguan dilewati: belum ada pengeluaran tercatat (${userNumber}).`);
+      return { success: false, reason: 'no_data' };
+    }
     const top = data.kategori_terboros;
     const anomalies = (data.anomali_kenaikan || [])
       .slice(0, 3)
