@@ -1,6 +1,6 @@
 # 📱 Catat Duit WhatsApp (Headless Self-Hosted Finance Bot)
 
-Sistem pencatatan keuangan pribadi dan bisnis otomatis berbasis **WhatsApp**, dengan **OCR Struk Belanja**, **Email Watcher untuk notifikasi QRIS & Bank**, serta **Database PostgreSQL**, berjalan penuh di atas **Docker Compose**.
+Sistem pencatatan keuangan pribadi dan bisnis otomatis berbasis **WhatsApp**, dengan **OCR Struk Belanja** serta **Database PostgreSQL**, berjalan penuh di atas **Docker Compose**.
 
 Sistem ini **100% Conversational UI** (berjalan sepenuhnya di dalam chat WhatsApp) tanpa memerlukan web frontend.
 
@@ -25,15 +25,15 @@ Sistem ini **100% Conversational UI** (berjalan sepenuhnya di dalam chat WhatsAp
 │ - Orchestrator pencatatan keuangan & NLP Parser Bahasa Indo │
 │ - Rekap harian / mingguan / bulanan & generator Excel (.xlsx)│
 │ - Menghubungkan database & koordinasi notifikasi            │
-└───────┬──────────────────────┬──────────────────────┬───────┘
-        │                      │                      │
-        ▼                      ▼                      ▼
-┌──────────────┐       ┌──────────────┐       ┌──────────────┐
-│  ocr-service │       │ email-watcher│       │   postgres   │
-│  (Port 8000) │       │ (IMAP Watch) │       │ (Port 5432)  │
-│  Gemini AI + │       │ Auto-detect  │       │ Database     │
-│  Tesseract   │       │ QRIS & Bank  │       │ Keuangan     │
-└──────────────┘       └──────────────┘       └──────────────┘
+└───────┬──────────────────────┬───────┘
+        │                      │
+        ▼                      ▼
+┌──────────────┐       ┌──────────────┐
+│  ocr-service │       │   postgres   │
+│  (Port 8000) │       │ (Port 5432)  │
+│  Gemini AI + │       │ Database     │
+│  Tesseract   │       │ Keuangan     │
+└──────────────┘       └──────────────┘
 ```
 
 ---
@@ -52,12 +52,6 @@ Jika ingin menggunakan **OCR AI untuk foto struk belanja**, isi:
 GEMINI_API_KEY=AIzaSy...
 ```
 *(Bisa didapatkan gratis di [Google AI Studio](https://aistudio.google.com/)).*
-
-Jika ingin fitur **baca email otomatis untuk QRIS / Bank**, isi bagian IMAP:
-```env
-IMAP_USER=emailanda@gmail.com
-IMAP_PASSWORD=app_password_anda
-```
 
 ---
 
