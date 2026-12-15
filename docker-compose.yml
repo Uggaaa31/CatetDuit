@@ -28,7 +28,7 @@ services:
     environment:
       - PORT=3001
       - FINANCE_API_URL=${FINANCE_API_URL:-http://finance-api:3000}
-      - ALLOWED_NUMBERS=${ALLOWED_NUMBERS}
+      - ALLOWED_NUMBERS=${ALLOWED_NUMBERS:-}
       # ID @lid yang diizinkan mengirim pesan (dipisah koma)
       - LID_ALIASES=${LID_ALIASES:-}
       - MEDIA_DIR=/app/media

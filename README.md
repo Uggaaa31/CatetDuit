@@ -56,10 +56,21 @@ GEMINI_API_KEY=AIzaSy...
 ---
 
 ### 2. Jalankan Docker Compose
-Jalankan perintah berikut di terminal:
+Jalankan pemeriksaan dulu, lalu naikkan stack:
 ```bash
+bash scripts/preflight.sh      # cek docker, .env, port, kontainer sisa, RAM/disk
 docker compose up -d --build
 ```
+`preflight.sh` tidak mengubah apa pun. Kalau ada baris `GAGAL`, perbaiki dulu sesuai pesannya —
+itu penyebab paling umum kegagalan `docker compose up` di VPS.
+
+Catatan untuk VPS:
+- Jalankan dari folder yang sama setiap kali. Nama proyek Docker mengikuti nama folder dan
+  kontainernya bernama tetap (`catatduit_*`), jadi kalau folder di-rename, hapus dulu kontainer lama:
+  `docker rm -f catatduit_postgres catatduit_whatsapp_gateway catatduit_finance_api catatduit_ocr_service`
+- Jangan pernah `docker compose down -v` kecuali memang ingin menghapus database. Volume
+  `*_postgres_data` adalah satu-satunya tempat data keuangan Anda.
+- `DB_PASSWORD` di `.env` harus sama dengan saat volume postgres pertama kali dibuat.
 
 ---
 
