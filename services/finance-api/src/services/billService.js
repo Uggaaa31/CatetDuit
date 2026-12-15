@@ -5,8 +5,7 @@ const dayjs = require('dayjs');
 const { formatRupiah } = require('./budgetService');
 
 // Jadwal tagihan rutin bawaan. Ditanam otomatis ke tabel `Bill` saat pertama kali
-// pengguna memakai fitur tagihan, supaya pengingat otomatis (schedulerService)
-// langsung punya data untuk dibaca.
+// pengguna memakai fitur tagihan, supaya daftar tagihan langsung punya data.
 //
 // amount = 0 berarti nominalnya fleksibel: dibiarkan kosong sampai pengguna
 // mengisinya lewat `tambah tagihan <nama> <nominal> tgl <tanggal>`.

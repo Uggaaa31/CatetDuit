@@ -15,7 +15,6 @@ const {
 
 const sentNightlyReminders = new Set();
 const sentAllocationReminders22 = new Set();
-const sentBillReminders = new Set();
 const sentWeeklyInsights = new Set();
 
 /**
@@ -448,7 +447,6 @@ function startRecurringScheduler() {
   async function checkAndRun() {
     const now = dayjs();
     const date = now.date();
-    const daysInMonth = now.daysInMonth();
     const hour = now.hour();
     const minute = now.minute();
 
@@ -476,45 +474,6 @@ function startRecurringScheduler() {
           if (!sentAllocationReminders22.has(key)) {
             await executeAllocationReminder22(userNumber, false);
             sentAllocationReminders22.add(key);
-          }
-        }
-      }
-
-      // 2b. Eksekusi Pengingat Tagihan Rutin Jatuh Tempo setiap jam 09:00 pagi
-      if (hour === 9 && minute <= 15) {
-        const todayStr = now.format('YYYY-MM-DD');
-        for (const userNumber of users) {
-          const key = `${userNumber}_bills_${todayStr}`;
-          if (!sentBillReminders.has(key)) {
-            try {
-              const dueBills = await prisma.bill.findMany({
-                where: {
-                  userNumber,
-                  isActive: true,
-                  dueDay: { in: [date, date >= daysInMonth ? 1 : date + 1] },
-                },
-              });
-
-              if (dueBills.length > 0) {
-                const billLines = dueBills
-                  .map((b) => {
-                    const timing = b.dueDay === date ? 'Hari Ini' : 'Besok';
-                    const nominal = b.amount > 0 ? formatRupiah(b.amount) : 'nominal belum diisi';
-                    return `• *${b.name}*: ${nominal} (Jatuh tempo *${timing}*)`;
-                  })
-                  .join('\n');
-
-                const billAlert =
-                  `⏰ *PENGINGAT JATUH TEMPO TAGIHAN*\n\n` +
-                  billLines +
-                  `\n\n_Ketik \`bayar tagihan [nama]\` untuk mencatat pelunasan._`;
-
-                await sendWhatsAppMessage(userNumber, billAlert);
-              }
-            } catch (billErr) {
-              console.error(`[scheduler] Error cek tagihan untuk ${userNumber}:`, billErr.message);
-            }
-            sentBillReminders.add(key);
           }
         }
       }
