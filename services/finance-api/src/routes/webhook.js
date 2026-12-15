@@ -49,6 +49,7 @@ const {
 const { buildFacts } = require('../services/financeFacts');
 const { addRule, listRules, removeRule, applyRules, applyTextAliases, formatRuleList } = require('../services/ruleService');
 const { logUsage } = require('../services/usageLog');
+const { kataKunciAturan } = require('../services/ruleKeyword');
 
 // Map untuk konfirmasi 2 langkah perintah berbahaya (TTL 60 detik)
 const pendingRestarts = new Map();
@@ -685,6 +686,26 @@ const AI_ENABLED = String(process.env.AI_ENABLED || 'true').trim().toLowerCase()
 const AI_RATE_LIMIT_PER_HOUR = parseInt(process.env.AI_RATE_LIMIT_PER_HOUR || '30', 10);
 const aiUsage = new Map(); // userNumber -> [timestamp]
 const aiNoticeAt = new Map(); // userNumber -> timestamp notifikasi terakhir
+
+/**
+ * Menyimpan aturan kategori dari koreksi user, supaya kesalahan yang sama tidak
+ * terulang. Mengembalikan catatan pendek untuk ditempel di balasan ('' = dilewati).
+ */
+async function catatAturanKoreksi(userNumber, frasa, kategori) {
+  const keyword = kataKunciAturan(frasa);
+  if (!keyword) return '';
+  try {
+    const hasil = await addRule(userNumber, keyword, kategori);
+    if (!hasil || !hasil.success) return '';
+    return (
+      `\n\n◆ _Aturan disimpan: *${hasil.rule.keyword}* ➔ *${hasil.rule.category}*_\n` +
+      `_Ketik \`hapus aturan ${hasil.rule.keyword}\` untuk membatalkan._`
+    );
+  } catch (err) {
+    console.error('[webhook] Gagal menyimpan aturan dari koreksi:', err.message);
+    return '';
+  }
+}
 
 function aiGate(userNumber) {
   if (!AI_ENABLED) return { allowed: false, reason: 'disabled' };
@@ -1460,6 +1481,11 @@ router.post('/webhook', async (req, res) => {
           }
         }
 
+        const aturanNote =
+          subAction === 'edit_category' && targetKeyword
+            ? await catatAturanKoreksi(userNumber, targetKeyword, updatedTx.category)
+            : '';
+
         const replyMsg =
           `✏️ *Transaksi Diralat*\n\n` +
           `• ${changeBullet}\n\n` +
@@ -1467,7 +1493,8 @@ router.post('/webhook', async (req, res) => {
           `• ✎ ${updatedTx.description}\n` +
           `• ◆ ${updatedTx.category}\n` +
           `• ▣ ${formatRupiah(updatedTx.amount)}` +
-          budgetContext;
+          budgetContext +
+          aturanNote;
 
         return await sendWhatsAppMessage(from, replyMsg);
       }
@@ -1648,13 +1675,17 @@ router.post('/webhook', async (req, res) => {
           }
         }
 
+        // Belajar dari koreksi: kata kunci yang disebut user disimpan jadi aturan.
+        const aturanNote = await catatAturanKoreksi(userNumber, filter.keyword || parsed.query, targetCategory);
+
         const reply =
           `✏️ *Kategori Berhasil Diperbarui*\n\n` +
           `• ✎ *Catatan:* ${updatedTx.description}\n` +
           `• ◆ *Kategori:* ${oldCategory} ➔ *${targetCategory}*\n` +
           `• ▣ *Nominal:* ${formatRupiah(updatedTx.amount)}\n` +
           `• ⏰ *Tanggal:* ${dayjs(updatedTx.createdAt).format('DD/MM/YYYY')}` +
-          budgetAlert;
+          budgetAlert +
+          aturanNote;
 
         return await sendWhatsAppMessage(from, reply);
       }
@@ -1673,7 +1704,7 @@ router.post('/webhook', async (req, res) => {
             `• ▣ Nominal: ${formatRupiah(res.bill.amount)}\n` +
             `• ⏰ Jatuh Tempo: Setiap tgl ${res.bill.dueDay}\n` +
             `• ◆ Kategori: ${res.bill.category}\n\n` +
-            `_Bot akan mengingatkan saat mendekati jatuh tempo._`
+            `_Ketik \`tagihan\` untuk melihat daftar dan sisa hari menuju jatuh tempo._`
           : `✅ *Tagihan Rutin '${res.bill.name}' Diperbarui*\n\n` +
             `• ▣ Nominal: ${formatRupiah(res.bill.amount)}\n` +
             `• ⏰ Jatuh Tempo: Setiap tgl ${res.bill.dueDay}\n` +

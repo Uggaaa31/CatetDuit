@@ -329,6 +329,18 @@ it('kepala insight mingguan menyebut judul, periode, dan sisa hari', () => {
   assert.ok(h.endsWith('\n\n'), JSON.stringify(h));
 });
 
+// --- aturan hasil koreksi: kata kunci yang disimpan harus bermakna ---
+it('kataKunciAturan memilih kata kunci yang berguna', () => {
+  const { kataKunciAturan } = require('../src/services/ruleKeyword');
+  assert.strictEqual(kataKunciAturan('galon'), 'galon');
+  assert.strictEqual(kataKunciAturan('galon aqua'), 'galon');
+  assert.strictEqual(kataKunciAturan('belanja bulanan galon oktober'), 'galon');
+  assert.strictEqual(kataKunciAturan('oktober'), '', 'nama bulan bukan kata kunci');
+  assert.strictEqual(kataKunciAturan('25rb'), '', 'angka saja bukan kata kunci');
+  assert.strictEqual(kataKunciAturan('transaksi'), '', 'kata umum bukan kata kunci');
+  assert.strictEqual(kataKunciAturan(''), '');
+});
+
 // --- statistik pemakaian: catatan ditulis sebagai JSONL yang bisa dibaca ulang ---
 it('usageLog menulis satu baris JSON yang bisa dibaca ulang', () => {
   const os = require('os');
