@@ -4,7 +4,7 @@
  * Ringkasan pemakaian dari berkas usage-*.jsonl yang ditulis src/services/usageLog.js.
  *
  * Jalankan di dalam kontainer:
- *   docker exec catatduit_finance_api node scripts/usageReport.js
+ *   docker compose exec finance-api node scripts/usageReport.js
  *
  * Keluaran: perintah yang paling sering dipakai, perintah yang belum pernah
  * dipakai (kandidat dihapus), jumlah transaksi, dan porsi pesan yang jatuh ke AI.

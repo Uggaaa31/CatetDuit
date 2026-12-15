@@ -65,12 +65,15 @@ docker compose up -d --build
 itu penyebab paling umum kegagalan `docker compose up` di VPS.
 
 Catatan untuk VPS:
-- Jalankan dari folder yang sama setiap kali. Nama proyek Docker mengikuti nama folder dan
-  kontainernya bernama tetap (`catatduit_*`), jadi kalau folder di-rename, hapus dulu kontainer lama:
+- Cukup satu perintah: `docker compose up -d --build`. Nama kontainer mengikuti nama folder proyek
+  (mis. `automasi_ugga-finance-api-1`), jadi salinan di folder berbeda tidak lagi bentrok.
+- Kalau dulu Anda pernah menjalankan versi lama yang memakai nama tetap `catatduit_*`, hapus sekali saja:
   `docker rm -f catatduit_postgres catatduit_whatsapp_gateway catatduit_finance_api catatduit_ocr_service`
 - Jangan pernah `docker compose down -v` kecuali memang ingin menghapus database. Volume
   `*_postgres_data` adalah satu-satunya tempat data keuangan Anda.
 - `DB_PASSWORD` di `.env` harus sama dengan saat volume postgres pertama kali dibuat.
+- Yang tetap perlu sekali saja: isi `.env` (nomor WhatsApp + GEMINI_API_KEY) dan scan QR di
+  `http://<ip-server>:3001/qr` atau lewat `docker compose logs -f whatsapp-gateway`.
 
 ---
 

@@ -14,7 +14,7 @@ for nama in catatduit_postgres catatduit_whatsapp_gateway catatduit_finance_api 
   if docker inspect "$nama" >/dev/null 2>&1; then
     proyek_kontainer=$(docker inspect "$nama" --format '{{index .Config.Labels "com.docker.compose.project"}}' 2>/dev/null || true)
     if [ -n "$proyek_kontainer" ] && [ "$proyek_kontainer" != "$proyek" ]; then
-      echo "Hapus kontainer sisa dari proyek '$proyek_kontainer': $nama"
+      echo "Hapus kontainer lama bernama tetap (versi sebelum container_name dilepas): $nama"
       docker rm -f "$nama" >/dev/null
     fi
   fi

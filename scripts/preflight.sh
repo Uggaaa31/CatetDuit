@@ -98,8 +98,8 @@ for nama in catatduit_postgres catatduit_whatsapp_gateway catatduit_finance_api 
   fi
 done
 if [ -n "$sisa" ]; then
-  err "kontainer nama tetap dari proyek lain masih ada:$sisa"
-  echo "     Perbaiki dengan:  docker rm -f$sisa"
+  warn "masih ada kontainer lama bernama tetap:$sisa"
+  echo "     (dari versi sebelum container_name dilepas). Hapus sekali saja:  docker rm -f$sisa"
 else
   ok "tidak ada kontainer bentrok nama"
 fi

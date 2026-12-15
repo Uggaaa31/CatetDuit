@@ -1,7 +1,6 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: catatduit_postgres
     restart: unless-stopped
     mem_limit: 200m
     environment:
@@ -22,7 +21,6 @@ services:
     build:
       context: ./services/whatsapp-gateway
       dockerfile: Dockerfile
-    container_name: catatduit_whatsapp_gateway
     restart: unless-stopped
     mem_limit: 250m
     environment:
@@ -47,7 +45,6 @@ services:
     build:
       context: ./services/finance-api
       dockerfile: Dockerfile
-    container_name: catatduit_finance_api
     restart: unless-stopped
     mem_limit: 200m
     depends_on:
@@ -83,7 +80,6 @@ services:
     build:
       context: ./services/ocr-service
       dockerfile: Dockerfile
-    container_name: catatduit_ocr_service
     restart: unless-stopped
     mem_limit: 200m
     environment:
