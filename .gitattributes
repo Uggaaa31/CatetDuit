@@ -1,0 +1,8 @@
+# Skrip dan berkas konfigurasi harus LF di semua mesin.
+# Tanpa ini, checkout di Linux bisa membawa CRLF sehingga nilai .env berakhiran \r
+# (penyebab klasik "login database gagal" / "invalid DATABASE_URL" di VPS).
+*.sh    text eol=lf
+*.yml   text eol=lf
+*.py    text eol=lf
+*.env.example text eol=lf
+.gitignore text eol=lf

@@ -38,6 +38,9 @@ fi
 # 2. .env
 if [ -f .env ]; then
   ok ".env ada"
+  if grep -q "$(printf '\r')" .env 2>/dev/null; then
+    err ".env memakai akhir baris CRLF (diedit di Windows). Nilai akan terbaca dengan karakter \\r, mis. login DB gagal. Perbaiki dengan: sed -i 's/\\r\$//' .env"
+  fi
 else
   err ".env belum ada. Jalankan: cp .env.example .env lalu isi ALLOWED_NUMBERS dan GEMINI_API_KEY"
 fi
@@ -58,6 +61,13 @@ if [ -f .env ]; then
     warn "GEMINI_API_KEY kosong: OCR struk dan asisten AI tidak akan jalan (bot tetap bisa mencatat manual)"
   fi
 fi
+
+# 2b. Penanda konflik merge yang tertinggal (kompose jadi tidak bisa dibaca)
+for berkas in docker-compose.yml .env.example; do
+  if [ -f "$berkas" ] && grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$berkas" >/dev/null 2>&1; then
+    err "$berkas masih berisi penanda konflik merge (<<<<<<< / ======= / >>>>>>>). Rapikan dulu."
+  fi
+done
 
 # 3. Port bentrok (dengan kontainer proyek ini sendiri atau proses lain di server)
 for port in 3000 3001 8000; do
