@@ -329,6 +329,24 @@ it('kepala insight mingguan menyebut judul, periode, dan sisa hari', () => {
   assert.ok(h.endsWith('\n\n'), JSON.stringify(h));
 });
 
+// --- statistik pemakaian: catatan ditulis sebagai JSONL yang bisa dibaca ulang ---
+it('usageLog menulis satu baris JSON yang bisa dibaca ulang', () => {
+  const os = require('os');
+  const fs = require('fs');
+  const path = require('path');
+  process.env.MEDIA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'usage-'));
+  delete require.cache[require.resolve('../src/services/usageLog')];
+  const { logUsage, DIR } = require('../src/services/usageLog');
+  logUsage({ kind: 'message', action: 'rekap', command: true, items: 0 });
+  const berkas = fs.readdirSync(DIR);
+  assert.strictEqual(berkas.length, 1);
+  const baris = fs.readFileSync(path.join(DIR, berkas[0]), 'utf8').trim().split('\n');
+  const row = JSON.parse(baris[0]);
+  assert.strictEqual(row.action, 'rekap');
+  assert.strictEqual(row.kind, 'message');
+  assert.ok(row.at, 'baris harus punya waktu');
+});
+
 // --- teks balasan: wajib bebas emoji 4-byte (non-BMP) ---
 it('REGRESI: tidak ada emoji non-BMP di seluruh sumber balasan', () => {
   const fs = require('fs');

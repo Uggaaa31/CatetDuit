@@ -48,6 +48,7 @@ const {
 } = require('../services/chatMemory');
 const { buildFacts } = require('../services/financeFacts');
 const { addRule, listRules, removeRule, applyRules, applyTextAliases, formatRuleList } = require('../services/ruleService');
+const { logUsage } = require('../services/usageLog');
 
 // Map untuk konfirmasi 2 langkah perintah berbahaya (TTL 60 detik)
 const pendingRestarts = new Map();
@@ -529,6 +530,7 @@ async function executeTransactionsOperation(userNumber, from, items, sourceLabel
 
   // Aturan kategori pribadi menang atas tebakan otomatis parser maupun AI.
   items = await applyRules(userNumber, items);
+  logUsage({ kind: 'transaction', items: items.length, source: sourceLabel || 'manual' });
 
   if (items.length === 1) {
     const { type, amount, description, category, merchantName, customDate } = items[0];
@@ -812,6 +814,13 @@ async function runAiBranch(userNumber, from, text, senderName) {
     history,
     pending: pending ? pending.question : null,
     facts,
+  });
+
+  // Statistik: seberapa sering pesan harus diselesaikan lewat AI.
+  logUsage({
+    kind: 'ai',
+    items: Array.isArray(aiResult && aiResult.transactions) ? aiResult.transactions.length : 0,
+    ok: Boolean(aiResult && !aiResult.unavailable && !aiResult.quotaExceeded),
   });
 
   if (!aiResult) return false;
@@ -1126,6 +1135,13 @@ router.post('/webhook', async (req, res) => {
     // 2. JIKA PESAN BERUPA TEKS
     const parsed = parseMessage(text);
     if (!parsed) return;
+    // Statistik: perintah/aksi apa yang benar-benar dipakai (lihat scripts/usageReport.js).
+    logUsage({
+      kind: 'message',
+      action: parsed.action || null,
+      command: Boolean(parsed.isCommand),
+      items: Array.isArray(parsed.items) ? parsed.items.length : 0,
+    });
 
     // Handle Commands
     if (parsed.isCommand) {
